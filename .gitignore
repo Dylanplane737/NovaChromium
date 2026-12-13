@@ -110,7 +110,7 @@ dist
 # Serverless directories
 .serverless/
 
-# FuseBox cache directory
+# FuseBox cache
 .fusebox/
 
 # DynamoDB Local files
