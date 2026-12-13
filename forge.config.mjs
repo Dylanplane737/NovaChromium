@@ -26,12 +26,21 @@ const config = {
         config: './webpack.renderer.config.mjs',
         entryPoints: [
           {
-            html: './src/index.html',
-            js: './src/renderer.js',
+            // Privileged browser chrome. The only entry point with a
+            // preload, exposing the narrow `window.nova` command bridge.
+            html: './src/renderer/index.html',
+            js: './src/renderer/renderer.js',
             name: 'main_window',
             preload: {
-              js: './src/preload.js',
+              js: './src/preload/chrome.js',
             },
+          },
+          {
+            // Bundled Nova new-tab page. Deliberately no preload: nothing
+            // here may ever be exposed to remote websites in the same tab.
+            html: './src/newtab/index.html',
+            js: './src/newtab/newtab.js',
+            name: 'newtab',
           },
         ],
       },
