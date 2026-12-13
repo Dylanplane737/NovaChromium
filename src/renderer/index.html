@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      The browser chrome is a local UI: remote content never renders in this
+      webContents. No remote scripts or styles are allowed; the ws: entry
+      only serves webpack-dev-server during development.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http: https: data:; connect-src 'self' ws://localhost:3000; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Nova Chromium</title>
+  </head>
+  <body>
+    <header id="nova-chrome">
+      <div id="tab-strip" role="tablist" aria-label="Browser tabs">
+        <div id="tabs"></div>
+        <button
+          id="new-tab-button"
+          type="button"
+          title="New tab"
+          aria-label="New tab"
+        >
+          +
+        </button>
+      </div>
+      <div id="toolbar" role="toolbar" aria-label="Browser controls">
+        <button
+          id="back-button"
+          type="button"
+          title="Back"
+          aria-label="Go back"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M15 5l-7 7 7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          id="forward-button"
+          type="button"
+          title="Forward"
+          aria-label="Go forward"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 5l7 7-7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          id="reload-button"
+          type="button"
+          title="Reload"
+          aria-label="Reload page"
+        >
+          <svg class="reload-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M21 12a9 9 0 1 1-2.64-6.36"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M21 3v6h-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <form id="address-form" role="search">
+          <input
+            id="address-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Search Google or enter address"
+            aria-label="Address and search bar"
+          />
+        </form>
+      </div>
+      <div id="loading-bar" aria-hidden="true">
+        <div id="loading-bar-fill"></div>
+      </div>
+    </header>
+  </body>
+</html>

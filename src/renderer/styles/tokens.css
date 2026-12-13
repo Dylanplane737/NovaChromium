@@ -1,0 +1,15 @@
+/*
+ * Design tokens extracted from Nova 26.5 (Nova.css, read-only reference).
+ * Nova's blue identity: #2596be surface, #0f75a8 deep accents, #a8d0e6
+ * light glow, rgba(7,16,24,0.98) dark panels.
+ */
+:root {
+  --nova-blue: #2596be;
+  --nova-blue-deep: #0f75a8;
+  --nova-blue-light: #a8d0e6;
+  --nova-chrome: #071018;
+  --nova-surface: rgba(255, 255, 255, 0.08);
+  --nova-surface-hover: rgba(255, 255, 255, 0.16);
+  --nova-text: #ffffff;
+  --nova-text-muted: #b8ddeb;
+}
